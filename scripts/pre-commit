@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+python -m ruff format --check .
+python -m ruff check .
+python -m pytest -q

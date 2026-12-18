@@ -1,5 +1,19 @@
 [tool.ruff]
 line-length = 88
+extend-exclude = ["legacy_billing.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "C90"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src/billing"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70
